@@ -1,0 +1,6 @@
+
+# Ignore output folder and its contents
+output/
+
+# Ignore .venv folder and its contents
+.venv/

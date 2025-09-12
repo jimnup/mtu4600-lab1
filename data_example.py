@@ -6,6 +6,7 @@ This program fetches stock data and saves it to both Excel and pandas DataFrame
 import pandas as pd
 import yfinance as yf
 from datetime import datetime, timedelta
+import openpyxl
 
 def fetch_stock_data(symbol, days=30):
     """
@@ -26,7 +27,7 @@ def fetch_stock_data(symbol, days=30):
     try:
         stock = yf.Ticker(symbol)
         data = stock.history(start=start_date, end=end_date)
-        
+        data = data.tz_convert(None)
         if data.empty:
             print(f"No data found for symbol: {symbol}")
             return None
@@ -52,7 +53,7 @@ def save_to_excel(dataframe, filename, symbol):
     """
     try:
         with pd.ExcelWriter(filename, engine='openpyxl') as writer:
-            # Save to Excel with symbol as sheet name
+            # Save to Excelpip in with symbol as sheet name
             dataframe.to_excel(writer, sheet_name=symbol, index=True)
             
             # Get workbook and worksheet for formatting
@@ -130,7 +131,7 @@ def main():
         
         if stock_data is not None:
             # Save to Excel
-            excel_filename = f"{symbol}_stock_data.xlsx"
+            excel_filename = f"output/{symbol}_stock_data.xlsx"
             save_to_excel(stock_data, excel_filename, symbol)
             
             # Perform analysis
